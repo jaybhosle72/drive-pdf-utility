@@ -6,6 +6,14 @@ By leveraging a custom **snap-guided DOM crawler**, it solves the common issue w
 
 ---
 
+## 🔓 Bypass Download & Print Restrictions
+
+Google Drive allows file owners to disable downloading, printing, and copying for viewers. When these options are restricted, standard PDF down loaders and browser print functions fail.
+
+This utility **bypasses these restrictions** entirely. Because your browser must render the document pages visually to display them on your screen, this extension captures the raw visual canvas/image buffers directly from Chrome's memory layout and reconstructs them into a high-quality, fully assembled local PDF.
+
+---
+
 ## 🚀 Key Features
 
 *   **Snap-Guided Page Crawler**: Sequentially scrolls through the document by calculating precise layout coordinates relative to the scroll container. Snap adjustments reset scroll drift to `0` at each step, preventing page skipping.
