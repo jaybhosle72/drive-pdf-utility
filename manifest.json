@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Antigravity Drive PDF Utility",
+  "version": "1.0",
+  "description": "Unlock text copy-paste and download restricted or view-only Google Drive PDFs in real-time.",
+  "permissions": [
+    "activeTab",
+    "downloads"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://drive.google.com/file/d/*/view*",
+        "https://drive.google.com/file/d/*/preview*",
+        "https://docs.google.com/file/d/*/preview*",
+        "https://docs.google.com/viewer*",
+        "https://drive.google.com/drive/*"
+      ],
+      "js": [
+        "libs/jspdf.umd.min.js",
+        "libs/tesseract.min.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

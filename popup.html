@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #1e293b;
+      --primary: #0ea5e9;
+      --primary-hover: #38bdf8;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+      --neon-glow: rgba(14, 165, 233, 0.2);
+    }
+    
+    body {
+      width: 300px;
+      margin: 0;
+      padding: 18px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .logo {
+      width: 28px;
+      height: 28px;
+      filter: drop-shadow(0 0 6px var(--primary));
+    }
+
+    .title-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin: 0;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      font-size: 9px;
+      color: var(--text-muted);
+      margin: 2px 0 0 0;
+    }
+
+    .status-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      background: rgba(30, 41, 59, 0.4);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 11px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #64748b;
+    }
+
+    .status-dot.active {
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+      animation: pulse 1.5s infinite alternate;
+    }
+
+    .status-text {
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .status-text.active {
+      color: #f1f5f9;
+    }
+
+    .instructions-card {
+      background: rgba(30, 41, 59, 0.3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary-hover);
+      margin: 0 0 10px 0;
+    }
+
+    .step-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 11.5px;
+      color: #cbd5e1;
+    }
+
+    .step-list li {
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .btn-action {
+      width: 100%;
+      padding: 10px;
+      background: linear-gradient(135deg, var(--primary), #0284c7);
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-weight: 600;
+      font-size: 12.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 10px rgba(14, 165, 233, 0.2);
+      transition: all 0.2s;
+    }
+
+    .btn-action:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+      background: linear-gradient(135deg, var(--primary-hover), var(--primary));
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 9px;
+      color: #475569;
+      margin-top: 14px;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <svg class="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+      <polyline points="7 10 12 15 17 10"/>
+      <line x1="12" y1="15" x2="12" y2="3"/>
+    </svg>
+    <div class="title-group">
+      <h2 class="title">Drive PDF Utility</h2>
+      <p class="subtitle">Realtime Google Drive PDF Unlocker</p>
+    </div>
+  </div>
+
+  <div class="status-badge" id="status-badge">
+    <div class="status-dot" id="status-dot"></div>
+    <span class="status-text" id="status-text">Checking status...</span>
+  </div>
+
+  <div class="instructions-card">
+    <h4 class="card-title">How to use</h4>
+    <ul class="step-list">
+      <li>Open any PDF file on <strong>Google Drive</strong>.</li>
+      <li>The floating utility panel will slide out on the right.</li>
+      <li>Toggle <strong>Unlock Select & Copy</strong> to highlight text instantly.</li>
+      <li>Click <strong>Download PDF Copy</strong> to compile and export the entire file.</li>
+    </ul>
+  </div>
+
+  <button class="btn-action" id="drive-btn">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+      <polyline points="15 3 21 3 21 9"/>
+      <line x1="10" y1="14" x2="21" y2="3"/>
+    </svg>
+    Open Google Drive
+  </button>
+
+  <div class="footer">
+    Antigravity Drive PDF Utility v1.0
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
